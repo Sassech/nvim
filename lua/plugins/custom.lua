@@ -238,7 +238,18 @@ return {
       -- Árbol de archivos (picker disfrazado de explorador)
       explorer = { enabled = true },
       -- Buscador principal (reemplaza Telescope)
-      picker = { enabled = true },
+      picker = {
+        enabled = true,
+        sources = {
+          explorer = {
+            layout = {
+              layout = {
+                position = "right",
+              },
+            },
+          },
+        },
+      },
       -- Renderiza el archivo inmediatamente antes de cargar plugins
       quickfile = { enabled = true },
       -- Reemplaza vim.notify con notificaciones flotantes
