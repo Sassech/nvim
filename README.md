@@ -25,15 +25,26 @@ Mason descarga y compila herramientas, por lo que necesita estos binarios del si
     `:MasonInstall groovy-language-server`.
   - JDK 11–21 (por ejemplo Temurin 17): `kotlin-language-server` 1.3.x falla con
     Java 22+, por lo que se ejecuta con el JDK más reciente dentro de ese rango.
+- `tree-sitter-cli`: `nvim-treesitter` (rama `main`) compila los parsers con el CLI `tree-sitter`
+- LaTeX (extra `lang.tex`): vimtex no compila por sí mismo, llama a programas externos:
+  - `latexmk` + una distribución TeX (`texlive-scheme-medium`) para compilar (`\ll`)
+  - `zathura` + `zathura-pdf-mupdf` como visor de PDF con SyncTeX (`\lv` y Ctrl+clic para volver al código)
 - Recomendado: `ripgrep`, `fd`, `lazygit`
 
-Ejemplo en Fedora:
+### Script de instalación (Fedora)
+
+`scripts/install-deps.sh` instala con `dnf` **todo lo que Mason no gestiona**: los
+binarios que Mason usa para descargar y compilar herramientas, el CLI de tree-sitter,
+el JDK, las utilidades recomendadas y la cadena de LaTeX que usa vimtex. Ejecutarlo
+una vez en una máquina nueva antes de abrir `nvim` (se puede repetir sin problema):
 
 ```bash
-sudo dnf install -y neovim git curl wget unzip tar gzip gcc nodejs npm \
-  python3 python3-pip java-25-openjdk-devel ripgrep fd-find
-# lazygit no está en los repositorios oficiales de Fedora (usar COPR o un binario de release)
+scripts/install-deps.sh             # todo
+scripts/install-deps.sh --no-latex  # sin LaTeX (texlive ocupa bastante espacio)
 ```
+
+Si no hay un JDK 11–21 en `/usr/lib/jvm`, el script avisa: Fedora ya no lo incluye y
+`kotlin-language-server` lo necesita (por ejemplo, Temurin 17 de Adoptium).
 
 ## Configuración desde cero
 
